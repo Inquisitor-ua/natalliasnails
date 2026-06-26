@@ -1,0 +1,42 @@
+/* --- СЕКЦИЯ ОБ ОМНЕ (Асимметричное наслоение) --- */
+.about-screen {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+.about-screen .button-link{
+    justify-content: start;
+}
+.about-image-block {
+    flex: 1;
+    position: relative;
+}
+
+.studio-img {
+    width: 90%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.floating-text {
+    position: absolute;
+    bottom: -30px;
+    right: 0;
+    background-color: var(--accent-btn);
+    color: var(--text-light);
+    padding: 25px;
+    max-width: 260px;
+    font-size: 0.85rem;
+    font-weight: 300;
+}
+
+.about-text-block {
+    flex: 1;
+}
+
+.about-text-block p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    font-weight: 300;
+    color: #4e443e;
+}

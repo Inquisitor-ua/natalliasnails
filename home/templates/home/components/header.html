@@ -1,0 +1,54 @@
+<!-- Шапка сайта -->
+{% load static wagtailcore_tags wagtailimages_tags my_tags i18n wagtailsettings_tags %}
+{% get_settings %}
+<header class="site-header" id="mainHeader">
+    <div class="header-container">
+        <!-- Логотип в стиле инициалов с референса -->
+        <a href="/" class="header-logo">{{ settings.home.BaseInfoSetting.site_name }}</a>
+        
+        <!-- Кнопка бутерброда для мобильных -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <!-- Навигационное меню -->
+        <nav class="header-nav" id="headerNav">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="{% pageurl homepage %}" class="nav-link {% if page.id == homepage.id %}active{% endif %}">{% translate "Главная" %}</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% pageurl about_me %}" class="nav-link {% if page.id == about_me.id %}active{% endif %}">{% translate "Обо мне" %}</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% pageurl prices %}" class="nav-link {% if page.id == prices.id %}active{% endif %}">{% translate "Услуги & Прайс" %}</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% pageurl gallery %}" class="nav-link {% if page.id == gallery.id %}active{% endif %}">{% translate "Галерея" %}</a>
+                </li>
+
+                <!-- Дропдаун выбора языка -->
+                <li class="nav-item lang-selector-container">
+                    <button class="lang-toggle-btn" id="langToggle" aria-haspopup="true" aria-expanded="false">
+                        {{ request.LANGUAGE_CODE|upper }} <span class="lang-arrow">▼</span>
+                    </button>
+                    <ul class="lang-dropdown" id="langDropdown">
+                        {% if page %}
+                            {% for translation in page.get_translations.live %}
+                                <li>
+                                    <a href="{% pageurl translation %}" class="lang-dropdown-link">
+                                        {{ translation.locale.language_code|upper }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        {% endif %}
+                    </ul>
+                </li>
+
+                <li class="nav-item"><a href="#booking" class="nav-cta-btn">{% translate "Запись онлайн" %}</a></li>
+            </ul>
+        </nav>
+    </div>
+    <script src="{% static 'js/components/header.js' %}"></script>
+</header>

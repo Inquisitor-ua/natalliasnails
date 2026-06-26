@@ -1,0 +1,123 @@
+{% load wagtailimages_tags %}
+
+<div class="carousel-block-container" style="padding: 60px 0; max-width: 1200px; margin: 0 auto; overflow: hidden; position: relative;">
+    {% if self.title %}
+        <h2 class="carousel-title" style="font-family: 'Playfair Display', serif; font-size: 2.5rem; text-align: center; margin-bottom: 40px; color: #2b2b2b;">
+            {{ self.title }}
+        </h2>
+    {% endif %}
+
+    <div class="carousel-wrapper-relative" style="position: relative; padding-bottom: 40px;">
+        <div class="swiper beauty-carousel">
+            <div class="swiper-wrapper">
+                {% for slide in self.slides %}
+                    <div class="swiper-slide">
+                        <div class="slide-image-wrapper" style="width: 100%; aspect-ratio: 4/5; overflow: hidden; background-color: #f4f3f0;">
+                            {% image slide.image fill-800x1000 class="carousel-img" style="width:100%; height:100%; object-fit:cover; transition: transform 0.4s ease;" %}
+                        </div>
+                        {% if slide.caption %}
+                            <p class="slide-caption">
+                                {{ slide.caption }}
+                            </p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+
+        <div class="swiper-pagination custom-carousel-pagination"></div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Считаем количество слайдов, загруженных контент-менеджером
+        const slidesCount = document.querySelectorAll('.beauty-carousel .swiper-slide').length;
+        
+        // Включаем бесконечный цикл (loop) только если слайдов больше 3
+        const shouldLoop = slidesCount > 3;
+
+        const swiper = new Swiper('.beauty-carousel', {
+            loop: shouldLoop,
+            slidesPerView: 1,
+            spaceBetween: 20,
+            
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                    spaceBetween: 30,
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 40,
+                }
+            },
+            
+            pagination: {
+                el: '.custom-carousel-pagination',
+                clickable: true,
+            },
+            
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+
+            // Если слайдов мало и loop выключен, Swiper автоматически скроет 
+            // неактивные стрелки на десктопе, чтобы интерфейс выглядел чисто
+            watchOverflow: true, 
+        });
+    });
+</script>
+
+<style>
+    /* Стили для слайдов */
+    .beauty-carousel .swiper-slide {
+        display: flex;
+        flex-direction: column;
+        height: auto; /* Позволяет контенту внутри не сжиматься */
+    }
+
+    /* Красивый отступ для подписи, который гарантированно уйдет выше точек */
+    .slide-caption {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.9rem;
+        color: #6e6e6e;
+        margin: 15px 0 0 0;
+        text-align: center;
+        letter-spacing: 0.05em;
+        line-height: 1.4;
+    }
+
+    /* Кастомизация стрелок */
+    .beauty-carousel .swiper-button-next, 
+    .beauty-carousel .swiper-button-prev {
+        color: #4a3b32 !important;
+        top: 45% !important; /* Центрируем стрелки по высоте картинки, а не всего блока с текстом */
+    }
+    
+    .beauty-carousel .swiper-button-next:after, 
+    .beauty-carousel .swiper-button-prev:after {
+        font-size: 24px !important;
+    }
+
+    /* Кастомизация и позиционирование точек */
+    .custom-carousel-pagination {
+        bottom: 0 !important; /* Фиксируем в самом низу обертки */
+        position: absolute;
+    }
+    
+    .custom-carousel-pagination .swiper-pagination-bullet-active {
+        background: #4a3b32 !important;
+    }
+
+    .slide-image-wrapper:hover .carousel-img {
+        transform: scale(1.02);
+    }
+</style>

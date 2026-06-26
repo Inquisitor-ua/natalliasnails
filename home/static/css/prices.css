@@ -1,0 +1,182 @@
+/* --- СТРАНИЦА УСЛУГ (КАРТОЧКИ) --- */
+
+.services-container {
+    max-width: 1140px;
+    margin: 80px auto;
+    padding: 0 20px;
+    color: #332d29;
+}
+
+.services-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.services-header h1 {
+    font-size: 2.8rem;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.services-subtitle {
+    font-size: 1rem;
+    color: #8c7f76;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Сетка для карточек */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+/* Сама карточка */
+.service-card {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid rgba(89, 77, 70, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Эффект при наведении на карточку */
+.service-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 30px rgba(89, 77, 70, 0.08);
+}
+
+/* Контейнер картинки */
+.service-card-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+}
+
+.service-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.service-card:hover .service-card-image img {
+    transform: scale(1.06);
+}
+
+/* Тело карточки */
+.service-card-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.service-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.service-card-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.service-card-price {
+    font-size: 1.35rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #332d29;
+}
+
+/* Особенности (фичи) */
+.service-card-features {
+    font-size: 0.85rem;
+    color: #61564f;
+    margin: 0 0 15px 0;
+    font-weight: 300;
+    line-height: 1.4;
+}
+
+/* Скрытое описание с плавным раскрытием через JS (свойство max-height) */
+.service-card-description {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease-out;
+}
+
+.service-card-description.open {
+    max-height: 300px; /* Достаточно для текста описания */
+}
+
+.description-content {
+    padding-top: 10px;
+    font-size: 0.9rem;
+    color: #70655e;
+    line-height: 1.5;
+    border-top: 1px solid rgba(89, 77, 70, 0.08);
+}
+
+/* Кнопка "Подробнее" */
+.service-card-toggle {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-top: auto;
+    margin-left: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #8c7f76;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+    padding-top: 15px;
+}
+
+.service-card-toggle:hover {
+    color: #332d29;
+}
+
+.toggle-icon {
+    transition: transform 0.3s ease;
+}
+
+.service-card-toggle.active .toggle-icon {
+    transform: rotate(180deg);
+}
+
+.no-services {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #8c7f76;
+    padding: 40px;
+}
+
+/* Адаптивность для мобильных телефонов */
+@media (max-width: 480px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    .service-card-image {
+        height: 180px;
+    }
+    .services-header h1 {
+        font-size: 2.2rem;
+    }
+}

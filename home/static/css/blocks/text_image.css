@@ -1,0 +1,85 @@
+/* --- СЕКЦИЯ ОБ ОМНЕ --- */
+.screen.about-screen {
+    display: flex;
+    align-items: flex-start;
+    gap: 80px;
+}
+
+/* Стилизация направления */
+.about-screen.img-left {
+    flex-direction: row;
+}
+.about-screen.img-right {
+    flex-direction: row-reverse;
+}
+
+.about-screen .button-link {
+    justify-content: flex-start;
+}
+
+.about-image-block {
+    flex: 1;
+    position: relative;
+    /* Чтобы плашка позиционировалась относительно контейнера картинки */
+    display: inline-block; 
+    width: 100%;
+}
+
+.studio-img {
+    display: block;
+    width: 100%; /* Лучше управлять размером контейнера, а картинку делать 100% */
+    max-width: 90%; 
+    height: 400px;
+    object-fit: cover;
+}
+
+.floating-text {
+    position: absolute;
+    bottom: -30px;
+    right: 10%; /* Выравниваем по правому краю картинки (так как у картинки max-width: 90%) */
+    background-color: var(--accent-btn);
+    color: var(--text-light);
+    padding: 25px;
+    max-width: 260px;
+    font-size: 0.85rem;
+    font-weight: 300;
+    box-sizing: border-box;
+}
+
+.about-text-block {
+    flex: 1;
+}
+
+/* Избегаем жесткой привязки к p, если richtext отдаст другие теги */
+.about-text-content p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    font-weight: 300;
+    color: #4e443e;
+}
+
+/* Адаптив */
+@media (max-width: 1024px) {
+    .screen.about-screen {
+        flex-direction: column !important; /* перебиваем row/row-reverse */
+        align-items: center;
+        gap: 50px; /* увеличили gap, чтобы плашка floating-text не наезжала на текст снизу */
+    }
+    
+    .studio-img {
+        max-width: 100%; /* на планшетах/мобилках пусть будет во всю ширину */
+    }
+
+    .floating-text {
+        right: 0;
+        bottom: -20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .floating-text {
+        position: static; /* на мобилках абсолютное позиционирование часто ломает верстку */
+        max-width: 100%;
+        margin-top: 15px;
+    }
+}

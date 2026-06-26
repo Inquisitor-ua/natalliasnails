@@ -1,0 +1,169 @@
+:root {
+    --bg-dark-coofee: #594d46;    /* Темный тон из референса */
+    --bg-light-cream: #e1ded9;   /* Светлый пастельный тон */
+    --text-dark: #332d29;
+    --text-light: #e1ded9;
+    --accent-btn: #403631;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-dark-coofee);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+/* Бесшовное полотно по центру десктопа */
+.site-wrapper {
+    max-width: 1200px;
+    margin: auto;
+    background-color: var(--bg-light-cream);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    padding: 100px 100px;
+    border-radius: 2px;
+}
+
+/* Общие стили для секций-экранов */
+.screen,
+.block-image {
+    margin-bottom: 140px;
+}
+.block-rtfbody{
+    margin-bottom: 70px;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 400;
+    margin-bottom: 50px;
+    letter-spacing: 1px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* =======================================================
+   АДАПТИВ ПОД МОБИЛКИ (Трансформация в бесшовный Taplink)
+   ======================================================= */
+@media (max-width: 900px) {
+    body {
+        background-color: var(--bg-dark-coofee); /* Убираем отступы вокруг полотна */
+        padding: 0;
+    }
+
+    .site-wrapper {
+        margin: 0;
+        padding: 100px 20px;
+        box-shadow: none;
+        max-width: 100%;
+    }
+
+    .screen {
+        margin-bottom: 80px;
+    }
+
+    .block-image,
+    .block-rtfbody,
+    .screen{
+        margin-bottom: 70px;
+    }
+
+    .block-image,
+    .block-rtfbody,
+    .screen,
+    .block-image img,
+    .block-rtfbody img,
+    .screen img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Главный экран в ленту */
+    .hero-screen {
+        flex-direction: column-reverse;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .hero-text-side h1 {
+        font-size: 2.6rem;
+    }
+
+    .hero-philosophy {
+        margin: 0 auto 30px auto;
+    }
+
+    .hero-image-side img {
+        height: 380px;
+    }
+
+    /* Обо мне в ленту */
+    .about-screen {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .studio-img {
+        width: 100%;
+        height: 280px;
+    }
+
+    .floating-text {
+        position: relative;
+        bottom: 0;
+        right: 0;
+        max-width: 100%;
+        margin-top: 15px;
+    }
+
+    /* Прайс ужимаем под ширину экрана */
+    .item-name { font-size: 1rem; }
+    .item-cost { font-size: 1.1rem; }
+
+    /* Галерея превращается в аккуратные аккуратные 2 колонки */
+    .gallery-masonry {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    
+    .gallery-cell.tall img {
+        aspect-ratio: 1 / 1; /* На мобилках выравниваем плитку */
+    }
+
+    /* Форма записи */
+    .booking-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 20px 10px;
+    }
+
+    .booking-info {
+        text-align: center;
+    }
+
+    .booking-info p {
+        margin: 0 auto 25px auto;
+    }
+
+    .link-oval {
+        display: block;
+        align-self: unset;
+        text-align: center;
+    }
+}

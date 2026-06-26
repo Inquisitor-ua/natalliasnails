@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static wagtailimages_tags wagtailcore_tags my_tags %}
+
+{% block body_class %}homepage{% endblock %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home_page.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/header.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/hero.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/about.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/prices.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/portfolio.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/contact_form.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/footer.css' %}">
+{% endblock extra_css %}
+
+
+{% block content %}
+
+    {% header %}
+
+    <div class="site-wrapper">
+
+        {{ page.hero }}
+
+        {{ page.about }}
+
+        {{ page.prices }}
+
+        {{ page.portfolio }}
+
+        {% button_link 'gallery' %}
+
+        {% contact_form %}
+
+        {% footer %}
+
+    </div>
+
+{% endblock content %}
+
+
+{% block extra_js %}
+    <script src="{% static 'js/home_page.js' %}"></script>
+{% endblock %}

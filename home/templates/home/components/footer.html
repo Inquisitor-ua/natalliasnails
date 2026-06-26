@@ -1,0 +1,46 @@
+{% load static wagtailcore_tags wagtailimages_tags wagtailsettings_tags %}
+
+{% get_settings %}
+
+<footer class="site-footer">
+    <div class="footer-content">
+
+        <div class="footer-social">
+            {% if settings.home.BaseInfoSetting.instagram %}
+                <a href="{{ settings.home.BaseInfoSetting.instagram }}" target="_blank" rel="noopener noreferrer" title="Instagram" class="link-oval">
+                    Instagram
+                </a>
+            {% endif %}
+            {% if settings.home.BaseInfoSetting.facebook %}
+                <a href="{{ settings.home.BaseInfoSetting.facebook }}" target="_blank" rel="noopener noreferrer" title="Facebook" class="link-oval">
+                    Facebook
+                </a>
+            {% endif %}
+            {% if settings.home.BaseInfoSetting.telegram %}
+                <a href="{{ settings.home.BaseInfoSetting.telegram }}" target="_blank" rel="noopener noreferrer" title="Telegram" class="link-oval">
+                    Telegram
+                </a>
+            {% endif %}
+            {% if settings.home.BaseInfoSetting.watsapp %}
+                <a href="{{ settings.home.BaseInfoSetting.watsapp }}" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="link-oval">
+                    Whatsapp
+                </a>
+            {% endif %}
+            {% if settings.home.BaseInfoSetting.twitter %}
+                <a href="{{ settings.home.BaseInfoSetting.twitter }}" target="_blank" rel="noopener noreferrer" title="Twitter" class="link-oval">
+                    Twitter
+                </a>
+            {% endif %}
+            {% if settings.home.BaseInfoSetting.threads %}
+                <a href="{{ settings.home.BaseInfoSetting.threads }}" target="_blank" rel="noopener noreferrer" title="Threads" class="link-oval">
+                    Threads
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="footer-text">
+            <p>{{ footer_settings.copyright_text }}</p>
+        </div>
+
+    </div>
+</footer>

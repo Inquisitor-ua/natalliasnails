@@ -1,0 +1,6 @@
+Django>=6,<6.1
+wagtail>=7.0
+wagtail-localize
+psycopg2-binary>=2.9
+telebot
+gunicorn==23.0.0

@@ -1,0 +1,22 @@
+{% load static wagtailcore_tags wagtailimages_tags my_tags %}
+<section class="screen price-screen" id="price">
+    <h2>{{ value.title }}</h2>
+    
+    <div class="price-list">
+        {% for service in all_services %}
+            <div class="price-item">
+                <div class="price-item-header">
+                    <span class="item-name">{{ service.title }}</span>
+                    <span class="item-dots"></span>
+                    <span class="item-cost">{{ service.price }} {{ value.currency|default:"€" }}</span>
+                </div>
+                <p class="item-features">
+                    {% for sub_item in service.sub_items.all %}
+                        {{ sub_item.text }}{% if not forloop.last %} • {% endif %}
+                    {% endfor %}
+                </p>
+            </div>
+        {% endfor %}
+        {% button_link 'prices' %}
+    </div>
+</section>

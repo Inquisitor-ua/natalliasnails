@@ -1,0 +1,102 @@
+/* --- ГЛАВНЫЙ ЭКРАН --- */
+.hero-screen {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    padding-top: 100px;
+}
+
+.hero-text-side {
+    flex: 1.2;
+}
+
+.site-badge {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #726861;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.hero-text-side h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero-philosophy {
+    font-size: 1.05rem;
+    color: #4e443e;
+    margin-bottom: 40px;
+    font-weight: 300;
+    max-width: 450px;
+}
+
+.btn-oval-accent {
+    display: inline-block;
+    background-color: var(--accent-btn);
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 14px 40px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: opacity 0.3s;
+}
+
+.btn-oval-accent:hover {
+    opacity: 0.9;
+}
+
+/* --- СТИЛИ ДЛЯ МОБИЛЬНЫХ (ПО ДЕФОЛТУ) --- */
+.hero-image-side {
+    flex: 1; /* На мобилках обычно делают на всю ширину под текстом */
+    position: relative;
+    z-index: 2;
+}
+
+.hero-image-side img {
+    width: 100%;
+    height: auto; /* Или фиксированная высота для мобильных, например 380px */
+    max-height: 400px;
+    object-fit: cover;
+    filter: grayscale(10%) sepia(5%);
+    border-radius: 4px;
+    /* Обычная легкая тень для мобильных без перегруза процессора */
+    box-shadow: 0 10px 25px rgba(78, 68, 62, 0.12); 
+}
+
+
+/* --- СТИЛИ ДЛЯ КОМПЬЮТЕРОВ (ПРИМЕНЯЮТСЯ ТОЛЬКО НА ДЕСКТОПАХ) --- */
+@media (min-width: 1025px) and (hover: hover) {
+    .hero-image-side {
+        flex: 0.8;
+        perspective: 1000px;
+        transform-style: preserve-3d;
+    }
+
+    .hero-image-side img {
+        height: 520px;
+        max-height: none;
+        
+        /* Возвращаем десктопное парение */
+        transform: translateZ(36px);
+        box-shadow:
+            0 28px 56px rgba(78, 68, 62, 0.20),
+            0 12px 24px rgba(78, 68, 62, 0.10);
+
+        transition: box-shadow 0.3s ease;
+        will-change: transform;
+    }
+
+    /* Эффект прижатия при наведении */
+    .hero-image-side img.hover-effect {
+        box-shadow:
+            0 12px 24px rgba(78, 68, 62, 0.15),
+            0 4px 10px rgba(78, 68, 62, 0.10);
+    }
+}

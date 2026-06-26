@@ -1,0 +1,21 @@
+{% load static wagtailcore_tags wagtailimages_tags my_tags %}
+<section class="screen about-screen {% if value.layout %}{{ value.layout }}{% else %}img-left{% endif %}">
+
+    <div class="about-image-block">
+        {% image value.image original as img %}
+        <img src="{{ img.url }}" alt="{{ img.alt|default:value.title }}" class="studio-img">
+        {% if value.image_text_bool and value.image_text %}
+            <div class="floating-text">
+                <p>{{ value.image_text }}</p>
+            </div>
+        {% endif %}
+    </div>
+    
+    <div class="about-text-block">
+        <h2>{{ value.title }}</h2>
+        <div class="about-text-content">
+            {{ value.text|richtext }}
+        </div>
+    </div>
+
+</section>

@@ -1,0 +1,32 @@
+{% load static wagtailcore_tags wagtailimages_tags wagtailsettings_tags %}
+{% get_settings %}
+<section class="screen booking-screen" id="booking">
+    <div class="booking-grid">
+        <div class="booking-info">
+            <h2>{{ config.title }}</h2>
+            <p>{{ config.description }}</p>
+            
+            <div class="messenger-links">
+                <a href="{{ settings.home.BaseInfoSetting.instagram }}" target="_blank" class="link-oval">INSTAGRAM</a>
+                <a href="{{ settings.home.BaseInfoSetting.telegram }}" target="_blank" class="link-oval">TELEGRAM</a>
+                <a href="{{ settings.home.BaseInfoSetting.watsapp }}" target="_blank" class="link-oval">WHATSAPP</a>
+            </div>
+        </div>
+
+        <div class="booking-form-side">
+            <!-- Django AJAX Form -->
+            <form method="POST" id="djangoForm" action="{% url 'process_contact_form' %}">
+                {% csrf_token %}
+                {% if page %}
+                    <input type="hidden" name="current_page_id" value="{{ page.id }}">
+                {% endif %}
+                {% for field in form %}
+                    {{ field }}
+                {% endfor %}
+                <button type="submit" class="btn-submit">{{ config.button }}</button>
+            </form>
+            <div id="formStatus" class="status-overlay hidden"></div>
+        </div>
+    </div>
+    <script type="text/javascript" src="{% static 'js/components/contact_form.js' %}"></script>
+</section>

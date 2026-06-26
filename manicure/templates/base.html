@@ -1,0 +1,50 @@
+{% load static wagtailcore_tags wagtailuserbar %}
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>
+            {% block title %}
+            {% if page.seo_title %}{{ page.seo_title }}{% else %}{{ page.title }}{% endif %}
+            {% endblock %}
+            {% block title_suffix %}
+            {% wagtail_site as current_site %}
+            {% if current_site and current_site.site_name %}- {{ current_site.site_name }}{% endif %}
+            {% endblock %}
+        </title>
+        {% if page.search_description %}
+        <meta name="description" content="{{ page.search_description }}" />
+        {% endif %}
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        {% if request.in_preview_panel %}
+        <base target="_blank">
+        {% endif %}
+
+        <link rel="stylesheet" type="text/css" href="{% static 'css/manicure.css' %}">
+        <link rel="stylesheet" type="text/css" href="{% static 'css/blocks/button_link.css' %}">
+        <link rel="stylesheet" href="{% static 'css/components/hero.css' %}">
+        <link rel="stylesheet" href="{% static 'css/components/about.css' %}">
+        <link rel="stylesheet" href="{% static 'css/components/prices.css' %}">
+        <link rel="stylesheet" href="{% static 'css/components/portfolio.css' %}">
+        <link rel="stylesheet" type="text/css" href="{% static 'css/components/contact_form.css' %}">
+        <link rel="stylesheet" type="text/css" href="{% static 'css/components/footer.css' %}">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+        {% block extra_css %}{% endblock %}
+    </head>
+
+    <body class="{% block body_class %}{% endblock %}">
+
+        {% block content %}{% endblock %}
+
+        <script type="text/javascript" src="{% static 'js/manicure.js' %}"></script>
+
+        {% block extra_js %}{% endblock %}
+        
+    </body>
+</html>

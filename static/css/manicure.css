@@ -1,0 +1,13 @@
+/* Main stylesheet - consolidated styles */
+:root {
+    --bg-dark-coofee: #594d46;
+    --bg-light-cream: #e1ded9;
+    --text-dark: #332d29;
+    --text-light: #e1ded9;
+    --accent-btn: #403631;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+}

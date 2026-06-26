@@ -1,0 +1,28 @@
+/* --- ПОРТФОЛИО (Естественная плиточная сетка) --- */
+.portfolio-screen h2 {
+    text-align: center;
+}
+
+.gallery-masonry {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: center;
+}
+
+.gallery-cell img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    transition: all 0.3s ease;
+}
+
+.gallery-cell img:hover{
+    transform: scale(1.04);
+    box-shadow: 0 10px 25px rgba(78, 68, 62, 0.12); 
+    border-radius: 6px;
+}
+
+.gallery-cell.tall img {
+    aspect-ratio: 1 / 1.4; /* Асимметричные вытянутые кадры как в журналах */
+}

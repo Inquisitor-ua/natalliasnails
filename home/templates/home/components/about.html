@@ -1,0 +1,18 @@
+{% load static wagtailcore_tags wagtailimages_tags my_tags %}
+<section class="screen about-screen">
+
+    <div class="about-image-block">
+        {% image value.image original as img %}
+        <img src="{{ img.url }}" alt="{{ img.alt }}" class="studio-img">
+        <div class="floating-text">
+            <p>{{ value.image_text }}</p>
+        </div>
+    </div>
+    
+    <div class="about-text-block">
+        <h2>{{ value.title }}</h2>
+        {{ value.text|richtext }}
+        {% button_link 'about-me' %}
+    </div>
+
+</section>

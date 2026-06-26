@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static wagtailimages_tags wagtailcore_tags my_tags %}
+
+{% block body_class %}homepage{% endblock %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/components/prices.css' %}">
+<link rel="stylesheet" href="{% static 'css/prices.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/header.css' %}">
+<link rel="stylesheet" href="{% static 'css/blocks/text_image.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/contact_form.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/footer.css' %}">
+{% endblock extra_css %}
+
+
+{% block content %}
+
+    {% header %}
+
+    <div class="site-wrapper">
+
+        <section class="price-section screen">
+            <div class="services-grid">
+                {% for service in all_services %}
+                    <div class="service-card">
+                        
+                        {% if service.image %}
+                            <div class="service-card-image">
+                                {% image service.image fill-400x250 as img %}
+                                <img src="{{ img.url }}" alt="{{ service.title }}" loading="lazy">
+                            </div>
+                        {% endif %}
+
+                        <div class="service-card-body">
+                            <div class="service-card-header">
+                                <h3 class="service-card-title">{{ service.title }}</h3>
+                                <span class="service-card-price">
+                                    {% if service.price %}
+                                        {{ service.price }} €
+                                    {% endif %}
+                                </span>
+                            </div>
+
+                            {% if service.sub_items.all %}
+                                <p class="service-card-features">
+                                    {% for sub_item in service.sub_items.all %}
+                                        {{ sub_item.text }}{% if not forloop.last %} • {% endif %}
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+
+                            {% if service.description %}
+                                <div class="service-card-description" id="desc-{{ forloop.counter }}">
+                                    <div class="description-content">
+                                        {{ service.description|linebreaks }}
+                                    </div>
+                                </div>
+                                
+                                <button class="service-card-toggle" data-target="desc-{{ forloop.counter }}">
+                                    <span class="toggle-text">Подробнее</span>
+                                    <svg class="toggle-icon" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                            {% endif %}
+                        </div>
+
+                    </div>
+                {% empty %}
+                    <p class="no-services">На данный момент список услуг пуст.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        {% contact_form %}
+
+        {% footer %}
+
+    </div>
+
+{% endblock content %}
+
+
+{% block extra_js %}
+    <script src="{% static 'js/prices.js' %}"></script>
+{% endblock %}

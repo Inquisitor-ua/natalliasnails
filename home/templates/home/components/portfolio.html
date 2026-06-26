@@ -1,0 +1,12 @@
+{% load static wagtailcore_tags wagtailimages_tags my_tags %}
+<section class="screen portfolio-screen">
+    <h2>{{ value.title }}</h2>
+    <div class="gallery-masonry">
+        {% for img in value.images %}
+            {% image img original as rendered_image  %}
+            <div class="gallery-cell {% if forloop.counter|divisibleby:2 %}tall{% endif %}">
+                <img src="{{ rendered_image.url }}" alt="{{ rendered_image.alt }}">
+            </div>
+        {% endfor %}
+    </div>
+</section>

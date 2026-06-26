@@ -1,0 +1,14 @@
+{% load static wagtailcore_tags wagtailimages_tags %}
+<section class="screen hero-screen">
+    <div class="hero-text-side">
+        <span class="site-badge">{{ value.entitle }}</span>
+        <h1>{{ value.name_surname }}</h1>
+        <p class="hero-philosophy">{{ value.description }}</p>
+        <a href="#booking" class="btn-oval-accent">{{ value.button }}</a>
+    </div>
+    <div class="hero-image-side">
+        {% image value.image original as img %}
+        <img src="{{ img.url }}" alt="{{ img.alt }}" class="fade-in-img">
+    </div>
+    <script src="{% static 'js/components/hero.js' %}"></script>
+</section>

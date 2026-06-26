@@ -1,0 +1,7 @@
+{% load static my_tags wagtailcore_tags my_tags wagtailsettings_tags %}
+{% get_settings %}
+{% if target %}
+<div class="button-link">
+    <a href="{% pageurl target %}">Детальнее</a>
+</div>
+{% endif %}
